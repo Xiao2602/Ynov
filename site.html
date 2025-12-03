@@ -7,44 +7,105 @@
         body {
             font-family: Arial, sans-serif;
             margin: 40px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        nav {
+            margin-bottom: 30px;
         }
         nav a {
             margin-right: 15px;
             text-decoration: none;
             color: blue;
+            font-weight: bold;
         }
         nav a:hover {
             text-decoration: underline;
         }
         section {
             margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        #formContainer {
+            margin-top: 20px;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4cae4c;
         }
     </style>
 </head>
 <body>
 
-    <h1>Bienvenue sur mon site</h1>
+    <header>
+        <h1>Bienvenue sur mon site</h1>
+        <nav>
+            <a href="#section1">Section 1</a>
+            <a href="#section2">Section 2</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <nav>
-        <a href="#section1">Section 1</a>
-        <a href="#section2">Section 2</a>
-        <a href="#contact">Contact</a>
-    </nav>
+    <main>
+        <section id="section1">
+            <h2>Section 1</h2>
+            <p>Ceci est le contenu de la première section.</p>
+            <p>Voici quelques informations supplémentaires sur le sujet abordé dans cette section.</p>
+        </section>
 
-    <section id="section1">
-        <h2>Section 1</h2>
-        <p>Ceci est le contenu de la première section.</p>
-    </section>
+        <section id="section2">
+            <h2>Section 2</h2>
+            <p>Voici une autre section avec du texte simple.</p>
+            <p>N'hésitez pas à explorer davantage en consultant les autres sections.</p>
+        </section>
 
-    <section id="section2">
-        <h2>Section 2</h2>
-        <p>Voici une autre section avec du texte simple.</p>
-    </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Tu peux me contacter à : <a href="mailto:exemple@mail.com">exemple@mail.com</a></p>
+            <div id="formContainer">
+                <h3>Formulaire de Contact</h3>
+                <input type="text" id="name" placeholder="Votre nom">
+                <input type="email" id="email" placeholder="Votre email">
+                <textarea id="message" rows="4" placeholder="Votre message"></textarea>
+                <button onclick="submitForm()">Envoyer</button>
+            </div>
+        </section>
+    </main>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Tu peux me contacter à : <a href="mailto:exemple@mail.com">exemple@mail.com</a></p>
-    </section>
+    <script>
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                alert(Merci, ${name}! Votre message a été envoyé.);
+                // Réinitialiser le formulaire
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+            } else {
+                alert('Veuillez remplir tous les champs.');
+            }
+        }
+    </script>
 
 </body>
 </html>
